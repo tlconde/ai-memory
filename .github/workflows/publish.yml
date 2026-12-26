@@ -4,6 +4,11 @@ on:
   release:
     types: [created]
 
+# onnxruntime-node otherwise downloads a 225 MB GPU build on Linux. Nothing here uses a GPU,
+# and a failed download stops the job before any check runs.
+env:
+  ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+
 jobs:
   publish:
     runs-on: ubuntu-latest
